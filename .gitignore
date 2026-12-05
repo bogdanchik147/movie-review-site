@@ -1,0 +1,48 @@
+# --- Секреты и переменные окружения ---
+.env
+.env.*
+!.env.example
+
+# --- Виртуальные окружения ---
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+*.egg
+
+# --- Байткод Python и кэш ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# --- Тесты и линтеры ---
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+
+# --- Django ---
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+/media/
+/staticfiles/
+
+# --- IDE (PyCharm / VS Code) ---
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- ОС ---
+.DS_Store
+Thumbs.db
