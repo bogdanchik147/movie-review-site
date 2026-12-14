@@ -1,0 +1,4 @@
+.movie-card-img {
+  object-fit: cover;
+  height: 320px;
+}
