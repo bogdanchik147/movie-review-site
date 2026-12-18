@@ -81,16 +81,6 @@ class Review(models.Model):
                 ),
                 name="review_exactly_one_target",
             ),
-            models.UniqueConstraint(
-                fields=["author", "movie"],
-                condition=models.Q(movie__isnull=False),
-                name="unique_review_author_movie",
-            ),
-            models.UniqueConstraint(
-                fields=["author", "book"],
-                condition=models.Q(book__isnull=False),
-                name="unique_review_author_book",
-            ),
         ]
 
     def clean(self) -> None:
