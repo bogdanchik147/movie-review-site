@@ -1,32 +1,36 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
-from django.db.models import Avg
+from django.core.paginator import Paginator
+from django.db.models import Avg, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from .forms import ReviewForm
 from .models import Book, Genre, Movie, Review
 
 
 def home(request):
-    genre_slug = request.GET.get("genre")
+    genre_slug = request.GET.get("genre", "").strip()
     q = request.GET.get("q", "").strip()
 
-    movies = Movie.objects.prefetch_related("genres").annotate(avg_rating=Avg("reviews__rating"))
-    books = Book.objects.prefetch_related("genres").annotate(avg_rating=Avg("reviews__rating"))
+    movies_qs = Movie.objects.prefetch_related("genres").annotate(avg_rating=Avg("reviews__rating"))
+    books_qs = Book.objects.prefetch_related("genres").annotate(avg_rating=Avg("reviews__rating"))
 
     if genre_slug:
-        movies = movies.filter(genres__slug=genre_slug)
-        books = books.filter(genres__slug=genre_slug)
+        movies_qs = movies_qs.filter(genres__slug=genre_slug)
+        books_qs = books_qs.filter(genres__slug=genre_slug)
     if q:
-        movies = movies.filter(title__icontains=q)
-        books = books.filter(title__icontains=q)
+        movies_qs = movies_qs.filter(Q(title__icontains=q) | Q(description__icontains=q))
+        books_qs = books_qs.filter(Q(title__icontains=q) | Q(author__icontains=q) | Q(description__icontains=q))
+
+    movies_page = Paginator(movies_qs, 10).get_page(request.GET.get("movies_page"))
+    books_page = Paginator(books_qs, 10).get_page(request.GET.get("books_page"))
 
     return render(
         request,
         "catalog/home.html",
         {
             "genres": Genre.objects.all(),
-            "movies": movies,
-            "books": books,
+            "movies": movies_page,
+            "books": books_page,
             "active_genre": genre_slug,
             "q": q,
         },
@@ -35,12 +39,15 @@ def home(request):
 
 def movie_detail(request, pk: int):
     movie = get_object_or_404(Movie.objects.prefetch_related("genres"), pk=pk)
-    reviews = movie.reviews.select_related("author")
+    reviews_qs = movie.reviews.select_related("author")
     form = ReviewForm()
 
     if request.method == "POST":
         if not request.user.is_authenticated:
             return redirect("login")
+        if Review.objects.filter(author=request.user, movie=movie).exists():
+            messages.error(request, "Вы уже оставили отзыв на этот фильм.")
+            return redirect("catalog:movie_detail", pk=movie.pk)
         form = ReviewForm(request.POST)
         if form.is_valid():
             review = form.save(commit=False)
@@ -50,14 +57,15 @@ def movie_detail(request, pk: int):
             messages.success(request, "Отзыв добавлен.")
             return redirect("catalog:movie_detail", pk=movie.pk)
 
+    reviews_page = Paginator(reviews_qs, 10).get_page(request.GET.get("page"))
     return render(
         request,
         "catalog/detail.html",
         {
             "item": movie,
             "item_type": "movie",
-            "reviews": reviews,
-            "avg_rating": reviews.aggregate(avg=Avg("rating"))["avg"],
+            "reviews": reviews_page,
+            "avg_rating": reviews_qs.aggregate(avg=Avg("rating"))["avg"],
             "form": form,
         },
     )
@@ -65,12 +73,15 @@ def movie_detail(request, pk: int):
 
 def book_detail(request, pk: int):
     book = get_object_or_404(Book.objects.prefetch_related("genres"), pk=pk)
-    reviews = book.reviews.select_related("author")
+    reviews_qs = book.reviews.select_related("author")
     form = ReviewForm()
 
     if request.method == "POST":
         if not request.user.is_authenticated:
             return redirect("login")
+        if Review.objects.filter(author=request.user, book=book).exists():
+            messages.error(request, "Вы уже оставили отзыв на эту книгу.")
+            return redirect("catalog:book_detail", pk=book.pk)
         form = ReviewForm(request.POST)
         if form.is_valid():
             review = form.save(commit=False)
@@ -80,14 +91,15 @@ def book_detail(request, pk: int):
             messages.success(request, "Отзыв добавлен.")
             return redirect("catalog:book_detail", pk=book.pk)
 
+    reviews_page = Paginator(reviews_qs, 10).get_page(request.GET.get("page"))
     return render(
         request,
         "catalog/detail.html",
         {
             "item": book,
             "item_type": "book",
-            "reviews": reviews,
-            "avg_rating": reviews.aggregate(avg=Avg("rating"))["avg"],
+            "reviews": reviews_page,
+            "avg_rating": reviews_qs.aggregate(avg=Avg("rating"))["avg"],
             "form": form,
         },
     )
