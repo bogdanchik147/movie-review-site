@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог — КиноХлам{% endblock %}
+
+{% block content %}
+  <section class="catalog-header mb-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <p class="section-label">Каталог</p>
+        <h1>Фильмы и книги</h1>
+        <p class="section-description mb-0">
+          Ищите произведения, читайте рецензии и оставляйте собственные оценки.
+        </p>
+      </div>
+
+      {% if user.is_staff %}
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-primary" href="{% url 'catalog:movie_create' %}">
+            Добавить фильм
+          </a>
+          <a class="btn btn-outline-light" href="{% url 'catalog:book_create' %}">
+            Добавить книгу
+          </a>
+        </div>
+      {% endif %}
+    </div>
+
+    <form method="get" action="{% url 'catalog:home' %}" class="search-panel">
+      <div class="row g-3 align-items-end">
+        <div class="col-12 col-lg-6">
+          <label for="search" class="form-label">Поиск</label>
+          <input
+            id="search"
+            class="form-control"
+            type="search"
+            name="q"
+            value="{{ q }}"
+            placeholder="Название, автор или описание"
+          >
+        </div>
+
+        <div class="col-12 col-sm-8 col-lg-3">
+          <label for="genre" class="form-label">Жанр</label>
+          <select id="genre" class="form-select" name="genre">
+            <option value="">Все жанры</option>
+            {% for genre in genres %}
+              <option
+                value="{{ genre.slug }}"
+                {% if genre.slug == active_genre %}selected{% endif %}
+              >
+                {{ genre.name }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-12 col-sm-4 col-lg-3 d-flex gap-2">
+          <button type="submit" class="btn btn-primary flex-grow-1">
+            Показать
+          </button>
+
+          {% if q or active_genre %}
+            <a class="btn btn-outline-light" href="{% url 'catalog:home' %}">
+              Сбросить
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="mb-5">
+    <div class="section-heading">
+      <h2>Фильмы</h2>
+      <span>Найдено: {{ movies.paginator.count }}</span>
+    </div>
+
+    {% if movies.object_list %}
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        {% for movie in movies %}
+          <div class="col">
+            <article class="catalog-card h-100">
+              <div class="catalog-card__meta">
+                <span>{{ movie.release_year }}</span>
+
+                {% if movie.avg_rating %}
+                  <span class="rating-value">
+                    ★ {{ movie.avg_rating|floatformat:1 }}/10
+                  </span>
+                {% else %}
+                  <span>Нет оценок</span>
+                {% endif %}
+              </div>
+
+              <h3 class="catalog-card__title">{{ movie.title }}</h3>
+
+              <div class="genre-list mb-3">
+                {% for genre in movie.genres.all %}
+                  <span class="genre-badge">{{ genre.name }}</span>
+                {% empty %}
+                  <span class="text-secondary">Жанр не указан</span>
+                {% endfor %}
+              </div>
+
+              <p class="catalog-card__description">
+                {% if movie.description %}
+                  {{ movie.description|truncatewords:24 }}
+                {% else %}
+                  Описание пока не добавлено.
+                {% endif %}
+              </p>
+
+              <a
+                class="details-link mt-auto"
+                href="{% url 'catalog:movie_detail' movie.pk %}"
+              >
+                Подробнее <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% include "includes/pagination.html" with page=movies page_param="movies_page" label="Страницы фильмов" %}
+    {% else %}
+      <p class="empty-state">По вашему запросу фильмы не найдены.</p>
+    {% endif %}
+  </section>
+
+  <section>
+    <div class="section-heading">
+      <h2>Книги</h2>
+      <span>Найдено: {{ books.paginator.count }}</span>
+    </div>
+
+    {% if books.object_list %}
+      <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        {% for book in books %}
+          <div class="col">
+            <article class="catalog-card h-100">
+              <div class="catalog-card__meta">
+                <span>{{ book.publication_year }}</span>
+
+                {% if book.avg_rating %}
+                  <span class="rating-value">
+                    ★ {{ book.avg_rating|floatformat:1 }}/10
+                  </span>
+                {% else %}
+                  <span>Нет оценок</span>
+                {% endif %}
+              </div>
+
+              <h3 class="catalog-card__title">{{ book.title }}</h3>
+              <p class="book-author">{{ book.author }}</p>
+
+              <div class="genre-list mb-3">
+                {% for genre in book.genres.all %}
+                  <span class="genre-badge">{{ genre.name }}</span>
+                {% empty %}
+                  <span class="text-secondary">Жанр не указан</span>
+                {% endfor %}
+              </div>
+
+              <p class="catalog-card__description">
+                {% if book.description %}
+                  {{ book.description|truncatewords:24 }}
+                {% else %}
+                  Описание пока не добавлено.
+                {% endif %}
+              </p>
+
+              <a
+                class="details-link mt-auto"
+                href="{% url 'catalog:book_detail' book.pk %}"
+              >
+                Подробнее <span aria-hidden="true">→</span>
+              </a>
+            </article>
+          </div>
+        {% endfor %}
+      </div>
+
+      {% include "includes/pagination.html" with page=books page_param="books_page" label="Страницы книг" %}
+    {% else %}
+      <p class="empty-state">По вашему запросу книги не найдены.</p>
+    {% endif %}
+  </section>
+{% endblock %}

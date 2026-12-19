@@ -1,4 +1,5 @@
-.movie-card-img {
-  object-fit: cover;
-  height: 320px;
+.django-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
 }
