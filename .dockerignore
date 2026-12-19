@@ -11,3 +11,4 @@ project_sources.txt
 .idea
 .vscode
 db.sqlite3
+media/

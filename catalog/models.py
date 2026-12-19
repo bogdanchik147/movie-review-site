@@ -20,6 +20,12 @@ class Movie(models.Model):
     release_year = models.PositiveSmallIntegerField()
     description = models.TextField(blank=True)
     genres = models.ManyToManyField(Genre, related_name="movies", blank=True)
+    poster = models.ImageField(
+        upload_to="posters/movies/",
+        blank=True,
+        null=True,
+        verbose_name="Обложка",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -35,6 +41,12 @@ class Book(models.Model):
     publication_year = models.PositiveSmallIntegerField()
     description = models.TextField(blank=True)
     genres = models.ManyToManyField(Genre, related_name="books", blank=True)
+    poster = models.ImageField(
+        upload_to="posters/books/",
+        blank=True,
+        null=True,
+        verbose_name="Обложка",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
