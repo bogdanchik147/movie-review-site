@@ -1,7 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const widgets = document.querySelectorAll(
-    '[data-field-name="rating"]',
-  );
+  const widgets = document.querySelectorAll("[data-rating-widget]");
 
   widgets.forEach((widget) => {
     const input = widget.querySelector('input[name="rating"]');
@@ -18,21 +16,12 @@ document.addEventListener("DOMContentLoaded", () => {
       button.className = "star-button";
       button.textContent = "★";
       button.dataset.value = value;
-      button.setAttribute(
-        "aria-label",
-        `Оценка ${value} из 10`,
-      );
+      button.setAttribute("aria-label", `Оценка ${value} из 10`);
 
       button.addEventListener("click", () => {
         input.value = value;
-
-        input.dispatchEvent(
-          new Event("input", { bubbles: true }),
-        );
-
-        input.dispatchEvent(
-          new Event("change", { bubbles: true }),
-        );
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.dispatchEvent(new Event("change", { bubbles: true }));
       });
 
       container.appendChild(button);
@@ -44,11 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
       container.querySelectorAll(".star-button").forEach((button) => {
         const value = Number(button.dataset.value);
 
-        button.classList.toggle(
-          "is-active",
-          value <= selected,
-        );
-
+        button.classList.toggle("is-active", value <= selected);
         button.setAttribute(
           "aria-pressed",
           value === selected ? "true" : "false",

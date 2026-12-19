@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="form-card auth-card">
+    <p class="section-label">Аккаунт</p>
+
+    <h1 class="h2 mb-4">
+      {% block auth_heading %}{% endblock %}
+    </h1>
+
+    <form method="post" class="django-form">
+      {% csrf_token %}
+
+      {% if next %}
+        <input type="hidden" name="next" value="{{ next }}">
+      {% endif %}
+
+      {% include "includes/form_fields.html" %}
+
+      <button type="submit" class="btn btn-primary w-100 mt-3">
+        {% block submit_label %}Продолжить{% endblock %}
+      </button>
+    </form>
+
+    <div class="auth-links mt-4">
+      {% block auth_links %}{% endblock %}
+    </div>
+  </section>
+{% endblock %}

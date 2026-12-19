@@ -1,0 +1,10 @@
+{% extends "registration/_auth_form.html" %}
+
+{% block title %}Регистрация — КиноЛит{% endblock %}
+{% block auth_heading %}Создание аккаунта{% endblock %}
+{% block submit_label %}Зарегистрироваться{% endblock %}
+
+{% block auth_links %}
+  Уже есть аккаунт?
+  <a href="{% url 'login' %}">Войти</a>
+{% endblock %}
