@@ -22,7 +22,7 @@
 
 1. Клонируйте репозиторий и перейдите в папку проекта:
    ```bash
-   git clone <url-репозитория>
+   git clone https://github.com/bogdanchik147/movie-review-site.git
    cd movie-review-site
    ```
 
@@ -58,7 +58,11 @@
 docker compose config --quiet
 docker compose up --build -d
 ```
+Создание администратора:
 
+```bash
+docker compose exec web python manage.py createsuperuser
+```
 Применение миграций внутри контейнера (при необходимости):
 ```bash
 docker compose exec web python manage.py migrate
