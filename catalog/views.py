@@ -1,4 +1,3 @@
-
 from functools import wraps
 
 from django.contrib import messages
@@ -211,7 +210,7 @@ def book_detail(request, pk):
 
 @staff_required
 def movie_create(request):
-    form = MovieForm(request.POST or None)
+    form = MovieForm(request.POST or None, request.FILES or None)
 
     if request.method == "POST" and form.is_valid():
         movie = form.save()
@@ -232,7 +231,11 @@ def movie_create(request):
 @staff_required
 def movie_update(request, pk):
     movie = get_object_or_404(Movie, pk=pk)
-    form = MovieForm(request.POST or None, instance=movie)
+    form = MovieForm(
+        request.POST or None,
+        request.FILES or None,
+        instance=movie,
+    )
 
     if request.method == "POST" and form.is_valid():
         movie = form.save()
@@ -273,7 +276,7 @@ def movie_delete(request, pk):
 
 @staff_required
 def book_create(request):
-    form = BookForm(request.POST or None)
+    form = BookForm(request.POST or None, request.FILES or None)
 
     if request.method == "POST" and form.is_valid():
         book = form.save()
@@ -294,7 +297,11 @@ def book_create(request):
 @staff_required
 def book_update(request, pk):
     book = get_object_or_404(Book, pk=pk)
-    form = BookForm(request.POST or None, instance=book)
+    form = BookForm(
+        request.POST or None,
+        request.FILES or None,
+        instance=book,
+    )
 
     if request.method == "POST" and form.is_valid():
         book = form.save()

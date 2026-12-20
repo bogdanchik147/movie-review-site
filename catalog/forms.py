@@ -1,4 +1,3 @@
-
 from django import forms
 
 from .models import Book, Movie, Review
@@ -12,6 +11,7 @@ class MovieForm(forms.ModelForm):
             "release_year",
             "description",
             "genres",
+            "poster",
         )
         widgets = {
             "title": forms.TextInput(attrs={"class": "form-control"}),
@@ -23,6 +23,9 @@ class MovieForm(forms.ModelForm):
             ),
             "genres": forms.SelectMultiple(
                 attrs={"class": "form-select"}
+            ),
+            "poster": forms.ClearableFileInput(
+                attrs={"class": "form-control"}
             ),
         }
 
@@ -36,6 +39,7 @@ class BookForm(forms.ModelForm):
             "publication_year",
             "description",
             "genres",
+            "poster",
         )
         widgets = {
             "title": forms.TextInput(attrs={"class": "form-control"}),
@@ -48,6 +52,9 @@ class BookForm(forms.ModelForm):
             ),
             "genres": forms.SelectMultiple(
                 attrs={"class": "form-select"}
+            ),
+            "poster": forms.ClearableFileInput(
+                attrs={"class": "form-control"}
             ),
         }
 
