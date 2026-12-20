@@ -80,6 +80,20 @@
         {% for movie in movies %}
           <div class="col">
             <article class="catalog-card h-100">
+              {% if movie.poster %}
+                <a
+                  class="catalog-card__poster-link"
+                  href="{% url 'catalog:movie_detail' movie.pk %}"
+                  aria-label="Открыть фильм «{{ movie.title }}»"
+                >
+                  <img
+                    class="catalog-card__poster"
+                    src="{{ movie.poster.url }}"
+                    alt="Обложка фильма «{{ movie.title }}»"
+                    loading="lazy"
+                  >
+                </a>
+              {% endif %}
               <div class="catalog-card__meta">
                 <span>{{ movie.release_year }}</span>
 
@@ -138,6 +152,20 @@
         {% for book in books %}
           <div class="col">
             <article class="catalog-card h-100">
+              {% if book.poster %}
+                <a
+                  class="catalog-card__poster-link"
+                  href="{% url 'catalog:book_detail' book.pk %}"
+                  aria-label="Открыть книгу «{{ book.title }}»"
+                >
+                  <img
+                    class="catalog-card__poster"
+                    src="{{ book.poster.url }}"
+                    alt="Обложка книги «{{ book.title }}»"
+                    loading="lazy"
+                  >
+                </a>
+            {% endif %}
               <div class="catalog-card__meta">
                 <span>{{ book.publication_year }}</span>
 

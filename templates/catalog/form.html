@@ -10,7 +10,11 @@
 
     <h1 class="h2 mt-4 mb-4">{{ title }}</h1>
 
-    <form method="post" class="django-form">
+    <form
+  method="post"
+  class="django-form"
+  enctype="multipart/form-data"
+>
       {% csrf_token %}
       {% include "includes/form_fields.html" %}
 

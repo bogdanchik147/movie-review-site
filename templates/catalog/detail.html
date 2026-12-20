@@ -3,85 +3,99 @@
 {% block title %}{{ item.title }} — КиноЛит{% endblock %}
 
 {% block content %}
-  <article class="detail-header mb-5">
-    <a class="back-link" href="{% url 'catalog:home' %}">
-      ← Вернуться в каталог
-    </a>
+<article class="detail-header mb-5">
+  <a class="back-link" href="{% url 'catalog:home' %}">
+    ← Вернуться в каталог
+  </a>
 
-    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mt-4">
-      <div>
-        <p class="section-label">
-          {% if item_type == "movie" %}Фильм{% else %}Книга{% endif %}
-        </p>
-
-        <h1>{{ item.title }}</h1>
-
-        <p class="detail-subtitle">
-          {% if item_type == "movie" %}
-            {{ item.release_year }}
-          {% else %}
-            {{ item.author }} · {{ item.publication_year }}
-          {% endif %}
-        </p>
-      </div>
-
-      <div class="detail-rating">
-        {% if avg_rating %}
-          ★ {{ avg_rating|floatformat:1 }}/10
-        {% else %}
-          Оценок пока нет
-        {% endif %}
-      </div>
-    </div>
-
-    <div class="genre-list my-3">
-      {% for genre in item.genres.all %}
-        <span class="genre-badge">{{ genre.name }}</span>
-      {% empty %}
-        <span class="text-secondary">Жанры не указаны</span>
-      {% endfor %}
-    </div>
-
-    <div class="detail-description">
-      {% if item.description %}
-        {{ item.description|linebreaks }}
-      {% else %}
-        <p>Описание пока не добавлено</p>
-      {% endif %}
-    </div>
-
-    {% if user.is_staff %}
-      <div class="d-flex flex-wrap gap-2 mt-4">
-        {% if item_type == "movie" %}
-          <a
-            class="btn btn-outline-light"
-            href="{% url 'catalog:movie_update' item.pk %}"
-          >
-            Редактировать
-          </a>
-          <a
-            class="btn btn-outline-danger"
-            href="{% url 'catalog:movie_delete' item.pk %}"
-          >
-            Удалить
-          </a>
-        {% else %}
-          <a
-            class="btn btn-outline-light"
-            href="{% url 'catalog:book_update' item.pk %}"
-          >
-            Редактировать
-          </a>
-          <a
-            class="btn btn-outline-danger"
-            href="{% url 'catalog:book_delete' item.pk %}"
-          >
-            Удалить
-          </a>
-        {% endif %}
+  <div class="detail-layout mt-4">
+    {% if item.poster %}
+      <div class="detail-poster">
+        <img
+          src="{{ item.poster.url }}"
+          alt="Обложка «{{ item.title }}»"
+          class="detail-poster__image"
+        >
       </div>
     {% endif %}
-  </article>
+
+    <div class="detail-content">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+        <div>
+          <p class="section-label">
+            {% if item_type == "movie" %}Фильм{% else %}Книга{% endif %}
+          </p>
+
+          <h1>{{ item.title }}</h1>
+
+          <p class="detail-subtitle">
+            {% if item_type == "movie" %}
+              {{ item.release_year }}
+            {% else %}
+              {{ item.author }} · {{ item.publication_year }}
+            {% endif %}
+          </p>
+        </div>
+
+        <div class="detail-rating">
+          {% if avg_rating %}
+            ★ {{ avg_rating|floatformat:1 }}/10
+          {% else %}
+            Оценок пока нет
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="genre-list my-3">
+        {% for genre in item.genres.all %}
+          <span class="genre-badge">{{ genre.name }}</span>
+        {% empty %}
+          <span class="text-secondary">Жанры не указаны</span>
+        {% endfor %}
+      </div>
+
+      <div class="detail-description">
+        {% if item.description %}
+          {{ item.description|linebreaks }}
+        {% else %}
+          <p>Описание пока не добавлено.</p>
+        {% endif %}
+      </div>
+
+      {% if user.is_staff %}
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% if item_type == "movie" %}
+            <a
+              class="btn btn-outline-light"
+              href="{% url 'catalog:movie_update' item.pk %}"
+            >
+              Редактировать
+            </a>
+            <a
+              class="btn btn-outline-danger"
+              href="{% url 'catalog:movie_delete' item.pk %}"
+            >
+              Удалить
+            </a>
+          {% else %}
+            <a
+              class="btn btn-outline-light"
+              href="{% url 'catalog:book_update' item.pk %}"
+            >
+              Редактировать
+            </a>
+            <a
+              class="btn btn-outline-danger"
+              href="{% url 'catalog:book_delete' item.pk %}"
+            >
+              Удалить
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</article>
 
   <div class="row g-5">
     <section class="col-12 col-lg-7">
