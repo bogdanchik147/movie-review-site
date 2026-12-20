@@ -1,0 +1,39 @@
+{% if form.non_field_errors %}
+  <div class="alert alert-danger" role="alert">
+    {% for error in form.non_field_errors %}
+      <div>{{ error }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% for field in form %}
+  <div class="mb-3" data-field-name="{{ field.name }}">
+    {{ field.label_tag }}
+
+    {{ field }}
+
+    {% if field.name == "rating" %}
+      <div
+        class="star-buttons"
+        role="group"
+        aria-label="Выбрать оценку"
+      ></div>
+
+      <div class="form-text">
+        Оценка от 1 до 10.
+      </div>
+    {% endif %}
+
+    {% if field.help_text %}
+      <div class="form-text">
+        {{ field.help_text|safe }}
+      </div>
+    {% endif %}
+
+    {% for error in field.errors %}
+      <div class="invalid-feedback d-block">
+        {{ error }}
+      </div>
+    {% endfor %}
+  </div>
+{% endfor %}

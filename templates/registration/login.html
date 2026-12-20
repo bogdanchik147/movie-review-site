@@ -1,0 +1,14 @@
+{% extends "registration/_auth_form.html" %}
+
+{% block title %}Вход — КиноЛит{% endblock %}
+{% block auth_heading %}Вход в аккаунт{% endblock %}
+{% block submit_label %}Войти{% endblock %}
+
+{% block auth_links %}
+  <a href="{% url 'password_reset' %}">Забыли пароль?</a>
+
+  <span class="d-block mt-2">
+    Нет аккаунта?
+    <a href="{% url 'accounts:register' %}">Зарегистрироваться</a>
+  </span>
+{% endblock %}

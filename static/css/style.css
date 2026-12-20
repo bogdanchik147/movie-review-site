@@ -1,0 +1,628 @@
+:root {
+  --bg: #101010;
+  --surface: #1b1b1b;
+  --surface-hover: #242424;
+  --border: #393939;
+  --text: #f5f5f2;
+  --muted: #b0b0aa;
+  --accent: #f8473d;
+  --accent-hover: #ff6a61;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+::selection {
+  background: var(--text);
+  color: var(--bg);
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+h1 {
+  max-width: 900px;
+  font-size: clamp(2.25rem, 6vw, 4.75rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+h2,
+h3 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition:
+    color 180ms ease-out,
+    background-color 180ms ease-out,
+    border-color 180ms ease-out,
+    opacity 180ms ease-out;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.site-navbar,
+.site-footer {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+.site-navbar {
+  border-bottom: 1px solid var(--border);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.site-brand {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.navbar-toggler {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.user-name,
+.section-description,
+.detail-subtitle,
+.catalog-card__description,
+.review-date,
+.book-author {
+  color: var(--muted);
+}
+
+.section-label {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-description {
+  max-width: 70ch;
+}
+
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.section-heading span {
+  color: var(--muted);
+}
+
+.btn {
+  min-height: 44px;
+  border-radius: 3px;
+  transition:
+    background-color 180ms ease-out,
+    border-color 180ms ease-out,
+    color 180ms ease-out,
+    transform 180ms ease-out;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+}
+
+.btn-outline-light:hover {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.search-panel {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.catalog-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  transition:
+    background-color 200ms ease-out,
+    transform 200ms ease-out;
+}
+
+.catalog-card:hover {
+  background: var(--surface-hover);
+  transform: translateY(-3px);
+}
+
+.catalog-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  color: var(--muted);
+  font-family: Consolas, monospace;
+  font-size: 0.875rem;
+}
+
+.catalog-card__title {
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+}
+
+.book-author {
+  margin-top: -0.5rem;
+}
+
+.catalog-card__description {
+  margin-bottom: 1.5rem;
+}
+
+.rating-value {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.genre-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.genre-badge {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.details-link,
+.back-link,
+.danger-link,
+.auth-links a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.details-link:hover,
+.back-link:hover,
+.auth-links a:hover {
+  color: var(--accent);
+}
+
+.details-link span {
+  display: inline-block;
+  transition: transform 180ms ease-out;
+}
+
+.details-link:hover span {
+  transform: translateX(4px);
+}
+
+.danger-link {
+  color: #ff8580;
+}
+
+.danger-link:hover {
+  color: #ffb0ac;
+}
+
+.empty-state {
+  padding: 2rem 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.detail-header {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-subtitle {
+  font-size: 1.15rem;
+}
+
+.detail-description {
+  max-width: 75ch;
+  font-size: 1.05rem;
+}
+
+.detail-rating {
+  color: var(--accent);
+  font-size: 1.25rem;
+}
+
+.review-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.review-body {
+  max-width: 70ch;
+}
+
+.review-form-panel,
+.form-card {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.form-card {
+  max-width: 760px;
+}
+
+.auth-card {
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.django-form input[type="text"],
+.django-form input[type="number"],
+.django-form input[type="email"],
+.django-form input[type="password"],
+.django-form textarea,
+.django-form select,
+.search-panel .form-control,
+.search-panel .form-select {
+  min-height: 44px;
+  padding: 0.65rem 0.8rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+}
+
+.django-form input,
+.django-form textarea,
+.django-form select {
+  width: 100%;
+}
+
+.django-form input[type="number"] {
+  max-width: 100px;
+}
+
+.django-form select[multiple] {
+  min-height: 140px;
+}
+
+.django-form input:focus,
+.django-form textarea:focus,
+.django-form select:focus,
+.search-panel .form-control:focus,
+.search-panel .form-select:focus {
+  background: var(--bg);
+  border-color: var(--accent);
+  box-shadow: none;
+  color: var(--text);
+}
+
+.django-form input::placeholder,
+.search-panel input::placeholder {
+  color: var(--muted);
+}
+
+.form-text {
+  color: var(--muted);
+}
+
+.form-text ul {
+  padding-left: 1.25rem;
+}
+
+.star-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 460px;
+  margin-top: 0.75rem;
+}
+
+.star-button {
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #666;
+  font-size: 1.65rem;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.star-button:hover {
+  transform: translateY(-2px);
+}
+
+.star-button.is-active {
+  color: var(--accent);
+}
+
+.pagination {
+  gap: 0.25rem;
+}
+
+.page-link {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+  text-align: center;
+}
+
+.page-link:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+  color: var(--accent);
+}
+
+.active > .page-link {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 575.98px) {
+  .catalog-card {
+    padding: 1.25rem;
+  }
+
+  .catalog-card__meta {
+    margin-bottom: 1.25rem;
+  }
+
+  .detail-rating {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Обложки в каталоге */
+.catalog-card__poster-link {
+  display: block;
+  margin: -1.5rem -1.5rem 1.5rem;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.catalog-card__poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 200ms ease-out;
+}
+
+.catalog-card__poster-link:hover .catalog-card__poster {
+  transform: scale(1.025);
+}
+
+/* Страница фильма или книги */
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.detail-layout:has(.detail-poster) {
+  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
+}
+
+.detail-poster {
+  width: 100%;
+  max-width: 340px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.detail-poster__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.detail-content {
+  min-width: 0;
+}
+
+/* Поле загрузки изображения */
+.django-form input[type="file"] {
+  width: 100%;
+  padding: 0.65rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+}
+
+.django-form input[type="file"]::file-selector-button {
+  margin-right: 1rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--accent);
+  border: 0;
+  border-radius: 3px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.django-form input[type="file"]::file-selector-button:hover {
+  background: var(--accent-hover);
+}
+
+.django-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+@media (max-width: 767.98px) {
+  .detail-layout:has(.detail-poster) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-poster {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .catalog-card__poster-link {
+    margin: -1.25rem -1.25rem 1.25rem;
+  }
+}
+/* Компактные карточки каталога с небольшой обложкой */
+.catalog-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.catalog-card:has(.catalog-card__poster-link) {
+  min-height: 220px;
+  padding-left: 8.5rem;
+}
+
+.catalog-card__poster-link {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+
+  display: block;
+  width: 96px;
+  height: 144px;
+  margin: 0;
+
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.catalog-card__poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+.catalog-card__poster-link:hover .catalog-card__poster {
+  transform: scale(1.04);
+}
+
+.catalog-card__meta {
+  margin-bottom: 1rem;
+}
+
+.catalog-card__description {
+  margin-bottom: 1rem;
+}
+
+/* На телефоне обложка становится ещё компактнее */
+@media (max-width: 575.98px) {
+  .catalog-card:has(.catalog-card__poster-link) {
+    min-height: 190px;
+    padding-left: 7rem;
+  }
+
+  .catalog-card__poster-link {
+    top: 1.25rem;
+    left: 1.25rem;
+    width: 72px;
+    height: 108px;
+    margin: 0;
+  }
+
+  .catalog-card__meta {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+}
+/* Компактная обложка на подробной странице */
+.detail-layout:has(.detail-poster) {
+  grid-template-columns: 220px minmax(0, 1fr);
+}
+
+.detail-poster {
+  max-width: 220px;
+}
+
+@media (max-width: 767.98px) {
+  .detail-layout:has(.detail-poster) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .detail-poster {
+    max-width: 180px;
+  }
+}

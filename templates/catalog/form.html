@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} — КиноЛит{% endblock %}
+
+{% block content %}
+  <section class="form-card">
+    <a class="back-link" href="{% url 'catalog:home' %}">
+      ← В каталог
+    </a>
+
+    <h1 class="h2 mt-4 mb-4">{{ title }}</h1>
+
+    <form
+  method="post"
+  class="django-form"
+  enctype="multipart/form-data"
+>
+      {% csrf_token %}
+      {% include "includes/form_fields.html" %}
+
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <button type="submit" class="btn btn-primary">
+          Сохранить
+        </button>
+
+        {% if cancel_url %}
+          {% if cancel_pk %}
+            <a
+              class="btn btn-outline-light"
+              href="{% url cancel_url pk=cancel_pk %}"
+            >
+              Отмена
+            </a>
+          {% elif item %}
+            <a
+              class="btn btn-outline-light"
+              href="{% url cancel_url pk=item.pk %}"
+            >
+              Отмена
+            </a>
+          {% else %}
+            <a class="btn btn-outline-light" href="{% url cancel_url %}">
+              Отмена
+            </a>
+          {% endif %}
+        {% elif item.movie_id %}
+          <a
+            class="btn btn-outline-light"
+            href="{% url 'catalog:movie_detail' pk=item.movie_id %}"
+          >
+            Отмена
+          </a>
+        {% elif item.book_id %}
+          <a
+            class="btn btn-outline-light"
+            href="{% url 'catalog:book_detail' pk=item.book_id %}"
+          >
+            Отмена
+          </a>
+        {% else %}
+          <a class="btn btn-outline-light" href="{% url 'catalog:home' %}">
+            Отмена
+          </a>
+        {% endif %}
+      </div>
+    </form>
+  </section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% load catalog_tags %}
+
+{% if page.has_other_pages %}
+  <nav class="mt-4" aria-label="{{ label|default:'Пагинация' }}">
+    <ul class="pagination flex-wrap">
+      {% if page.has_previous %}
+        <li class="page-item">
+          <a
+            class="page-link"
+            href="?{% query_replace page_param page.previous_page_number %}"
+          >
+            Назад
+          </a>
+        </li>
+      {% endif %}
+
+      {% for number in page.paginator.page_range %}
+        <li class="page-item {% if number == page.number %}active{% endif %}">
+          <a
+            class="page-link"
+            href="?{% query_replace page_param number %}"
+            {% if number == page.number %}aria-current="page"{% endif %}
+          >
+            {{ number }}
+          </a>
+        </li>
+      {% endfor %}
+
+      {% if page.has_next %}
+        <li class="page-item">
+          <a
+            class="page-link"
+            href="?{% query_replace page_param page.next_page_number %}"
+          >
+            Далее
+          </a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

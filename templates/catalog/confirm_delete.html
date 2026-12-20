@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Удаление — КиноЛит{% endblock %}
+
+{% block content %}
+  <section class="form-card">
+    <p class="section-label">Подтверждение</p>
+
+    <h1 class="h2">
+      {{ title|default:"Подтверждение удаления" }}
+    </h1>
+
+    <p class="section-description mt-3">
+      Вы действительно хотите удалить
+      <strong>«{{ item }}»</strong>?
+      Это действие нельзя отменить.
+    </p>
+
+    <form method="post" class="mt-4">
+      {% csrf_token %}
+
+      <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-danger">
+          Подтвердить удаление
+        </button>
+
+        {% if cancel_url %}
+          <a
+            class="btn btn-outline-light"
+            href="{% url cancel_url pk=cancel_pk %}"
+          >
+            Отмена
+          </a>
+        {% elif item.movie_id %}
+          <a
+            class="btn btn-outline-light"
+            href="{% url 'catalog:movie_detail' pk=item.movie_id %}"
+          >
+            Отмена
+          </a>
+        {% elif item.book_id %}
+          <a
+            class="btn btn-outline-light"
+            href="{% url 'catalog:book_detail' pk=item.book_id %}"
+          >
+            Отмена
+          </a>
+        {% else %}
+          <a class="btn btn-outline-light" href="{% url 'catalog:home' %}">
+            Отмена
+          </a>
+        {% endif %}
+      </div>
+    </form>
+  </section>
+{% endblock %}
